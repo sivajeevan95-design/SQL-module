@@ -111,7 +111,15 @@ WHERE city IN ('Hamburg', 'Berlin');
 -- TRY: select only the rows for these airlines: DL, NK, HA, AS
 
 select faa from airports
-where  faa in ('DL', 'NK', 'HA', 'AS');
+where faa IN like ('%DL%', '%NK%', '%HA%', '%AS%');
+
+
+SELECT faa
+FROM airports
+WHERE faa LIKE '%DL%'
+   OR faa LIKE '%NK%'
+   OR faa LIKE '&HA%'
+   OR faa LIKE '%AS%';
 
 
 -- 5: Operator: BETWEEN
@@ -123,7 +131,7 @@ FROM airports
 WHERE alt BETWEEN 11001 AND 13355
 ORDER BY alt;
 
--- TRY: From flights table select only flights during the period: 2024-01-01 until 2024-01-03 
+-- TRY: From flights table select only flights during the period: 2024-01-01 until 2024-01-03 Nicht machen !!! laut param 
 
 SELECT *
 FROM flights
@@ -141,7 +149,7 @@ SELECT name,
 	   country,
 	   alt
 FROM airports
-WHERE NOT alt >= 12400 AND country <> 'China'
+WHERE NOT alt >= 12400 AND country <> 'China' -- alles was nicht mit china in verbindung steht
 ORDER BY alt;
 
 -- OR - Combines multiple conditions and returns true if any of the conditions are true. 

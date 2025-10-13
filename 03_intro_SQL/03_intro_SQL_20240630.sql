@@ -21,8 +21,10 @@
  */
 SELECT * FROM airports;
 
+
 -- TRY it with another table e.g. 'flights':
 
+select * from flights
 
 -- 2. SELECT specific columns from the table 'airports'
 /* Instead of the *, you select the name of the column to select.
@@ -32,6 +34,8 @@ FROM airports;
 
 -- TRY it with another column:
 
+select city
+from airports;
 
 -- To select multiple columns from a table, simply separate the column names with commas
 SELECT faa,
@@ -42,6 +46,11 @@ FROM airports;
 
 -- TRY changing the order of columns, or select same column twice:
 
+SELECT faa,
+	   name,
+	   city,
+	   country
+FROM airports;
 
 -- 4. LIMIT the output 
 /* For example we can limit our result to the first 15 rows and all columns from a table 
@@ -51,6 +60,10 @@ FROM airports
 LIMIT 15;
 
 -- TRY it with 'flights', e.g. limit it to 1:
+
+select *
+from flights
+limit 1
 
 
 -- 5. ORDER BY - Sorting Data
@@ -65,7 +78,9 @@ ORDER BY country ASC, city DESC;
 
 -- TRY it with the table 'life_expectancy' order it by the column 'life_expectancy'
 -- how could you find the top 5 life_expectancy values?:
-
+select *
+from life_expectancy
+order by life_expectancy DESC;
 
 -- 6. SELECT DISTINCT (unique)
 /* If we order the table airports by 'country'
@@ -81,6 +96,11 @@ ORDER BY country;
 SELECT DISTINCT country
 FROM airports
 ORDER BY country
+
+
+SELECT DISTINCT alt
+FROM airports
+ORDER BY alt
   
 -- TRY finding unique airlines in the table 'flights':
 
@@ -97,7 +117,7 @@ ORDER BY country
 SELECT name, 
 	   city, 
 	   country,
-	   alt,
+	   alt
 FROM airports
 ORDER BY alt;
 
@@ -106,6 +126,7 @@ ORDER BY alt;
 		UPPER(country),
 		'anything',
 	 	alt / 3.28084
+	 	The last column darf kein Komma beinhalten.
  */ 
 
 
@@ -118,6 +139,12 @@ ORDER BY alt;
 		alt AS alt_ft,
 		alt / 3.28084 AS alt_m	   
 */
+
+select UPPER(country) as country_caps,
+		anything AS random_text,
+		alt AS alt_ft,
+		alt / 3.28084 AS alt_m
+from 
 
 
 --9. Documenting Code
