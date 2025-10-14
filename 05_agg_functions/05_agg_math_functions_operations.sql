@@ -26,8 +26,15 @@ FROM airports;
 SELECT MIN(alt) AS minimum_altitude
 FROM airports;
 
--- TRY: find the first and last date in the table 'flights' 
+SELECT *
+FROM flights;
 
+-- TRY: find the first and last date in the table 'flights' 
+SELECT MAX(flight_date)
+FROM flights;
+
+SELECT Min(flight_date)
+FROM flights;
 
 /* 2. COUNT
  * Find out how many rows total are in the table.

@@ -81,4 +81,4 @@ ORDER BY country;
  */
 select *
 from flights 
-where flight_date = '2023-12-31' and dep_time is null or cancelled =1;
+where flight_date = '2024-02-02' and dep_time is NULL =1;

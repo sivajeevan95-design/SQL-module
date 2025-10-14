@@ -25,19 +25,22 @@ ORDER BY country;
  * 		Alternitively we could count rows in each group COUNT(*) and call it total_records. 
  */
 SELECT country,
-	   COUNT(year) AS total_years
+	   COUNT(*) AS total_years
 FROM life_expectancy
 GROUP BY country
 
 -- What happens if the GROUP BY statement is left out? (Comment it out and check what the error says.)
-
+SELECT country,
+	   COUNT(*) AS total_years
+FROM life_expectancy
+--GROUP BY country
 
 /* ### 2. Try Out - COUNT of total years and average life_expectancy by country.
  * 		Complete the query below with the average function for life_expectancy
  */
 SELECT country,
 	   COUNT(*) AS total_years,
-	   -- enter your code here
+	   avg('life_expectancy') AS life
 FROM life_expectancy
 GROUP BY country
 
@@ -51,9 +54,9 @@ GROUP BY country
  */
 SELECT country,
 	   AVG(life_expectancy) AS avg_life_expectancy, --keep it for the comparison
-	   -- add your code here
+	  ROUND(AVG(life_expectancy), 2) AS avg_life_time_rounded
 FROM life_expectancy
-GROUP BY country
+GROUP BY country;
 -- add your code here
 
 
@@ -85,7 +88,7 @@ ORDER BY avg_life_expectancy DESC;
 SELECT country,
 		ROUND(AVG(life_expectancy)) AS avg_life_expectancy
 FROM life_expectancy
-WHERE -- add code here: filter the average life expectancy >= 50
+WHERE life_expectancy >= 50 -- add code here: filter the average life expectancy >= 50
 GROUP BY country
 ORDER BY avg_life_expectancy DESC;
 
