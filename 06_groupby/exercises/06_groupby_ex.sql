@@ -84,7 +84,7 @@ ORDER BY count(*), tail_number
 * - the average distance flown per flight
 * - the maximum delay on arriving
 */
-SELECT airline, count(*) AS flight, avg(air_time), avg(distance), max(arr_delay)
+SELECT airline, count(*) AS flight, avg(air_time) AS avg_airtime, avg(distance) AS avg_distance, max(arr_delay) AS arr_delay 
 FROM flights
 GROUP BY airline 
 ORDER BY count(*) desc

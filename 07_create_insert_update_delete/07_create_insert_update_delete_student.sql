@@ -22,7 +22,7 @@
 		For example:
  	
  			public.life_expectancy  
- */
+ */ 
 
 /* ### Let's define a query for a table with:
  * 			- average life expectancy
@@ -34,7 +34,7 @@ SELECT country,
 	   AVG(life_expectancy) AS avg_life_expectancy,
 	   MIN(year) as first_year,
 	   MAX(year) as last_year
-FROM public.life_expectancy -- if the active schema of this script is not 'public' we still can address it.
+FROM life_expectancy -- if the active schema of this script is not 'public' we still can address it.
 GROUP BY country
 ORDER BY country;
 
@@ -134,6 +134,8 @@ ALTER TABLE countries DROP COLUMN period_length;
 ALTER TABLE countries ADD COLUMN period_length numeric;
 UPDATE countries SET period_length = last_year - first_year;
 
+SELECT * 
+FROM countries;
 
 /* BONUS 2
  * 
@@ -177,7 +179,7 @@ WHERE country IN ('Andorra', 'Brazil', 'Germany', 'Nepal', 'Iceland' );
 SELECT * FROM countries_selection;
 
 -- To clear all data, but keep the table structure use TRUNCATE
-TRUNCATE countries_selection
+TRUNCATE countries_selection;
 
 -- delete table
 DROP TABLE IF EXISTS countries_selection;
@@ -191,7 +193,31 @@ DROP TABLE IF EXISTS countries_selection;
  *		and paste it here below.
  */
 
+CREATE TABLE countries AS
+SELECT country,
+	   AVG(life_expectancy) AS avg_life_expectancy,
+	   MIN(year) as first_year,
+	   MAX(year) as last_year
+FROM public.life_expectancy
+GROUP BY country
+ORDER BY country;
 
+CREATE TABLE countries_selection (
+	   state VARCHAR(255) UNIQUE, -- column accepts only unique values
+	   le_avg NUMERIC NOT NULL, -- the column is not allowing NULL values
+	   record_start INTEGER,
+	   record_end INTEGER,
+	   record_duration INTEGER
+	   );
+
+SELECT *
+FROM countries_selection;
+
+SELECT * 
+FROM countries;
+
+SELECT *
+FROM life_expectancy;
 
 
 /* Bonus topic: figure out a query to create a table and insert data from a csv file. 

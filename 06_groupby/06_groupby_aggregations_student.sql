@@ -33,7 +33,7 @@ GROUP BY country
 SELECT country,
 	   COUNT(*) AS total_years
 FROM life_expectancy
---GROUP BY country
+GROUP BY country
 
 /* ### 2. Try Out - COUNT of total years and average life_expectancy by country.
  * 		Complete the query below with the average function for life_expectancy

@@ -13,9 +13,12 @@
 
 ## 1. Database Constraints
 
-Because relational databases allow us to provide 24/7 access to a big amount of data, it only makes sense to make the database structure organized, integral and robust. For example, we want to avoid having same user signing up twice, or to ensure there are no negative distances, or we don't want to discontinue product checkout while there are still offers available.
+Because relational databases allow us to provide 24/7 access to a big amount of data, it only makes sense to make the database structure organized,
+ integral and robust. For example, we want to avoid having same user signing up twice, or to ensure there are no negative distances,
+  or we don't want to discontinue product checkout while there are still offers available.
 
-To enforce and maintain consistency and accuracy of the data within a database, SQL provides a **set of rules** applied to table columns, called **CONSTRAINTS**. These rules define the valid conditions for data within the table. 
+To enforce and maintain consistency and accuracy of the data within a database, SQL provides a **set of rules** applied to table columns, called **CONSTRAINTS**. 
+These rules define the valid conditions for data within the table. 
 
 We are going to look at some of them:
 
