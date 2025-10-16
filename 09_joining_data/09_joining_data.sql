@@ -6,6 +6,16 @@
  * Best practice is to add "DROP TABLE IF EXISTS <tablename>" clause, in case when we need 
  * to re-run or update our query. Ensuring the previous table will be "over-written".
  */ 
+
+INSERT INTO enrolments (seminar_name, student_id)
+VALUES 
+('science', 2)
+,('history', 1)
+,('ethics', 2)
+,('politics', 1)
+,('art', 5)
+,('engineering', 4);
+
 DROP TABLE IF EXISTS exam_grades;
 CREATE TABLE exam_grades (
   seminar_name VARCHAR(255),

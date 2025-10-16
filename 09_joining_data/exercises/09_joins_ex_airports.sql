@@ -5,22 +5,74 @@
 /* Q1. What was the longest flight? (not using JOIN yet) 
  * Hint: NULL values are the first in a descending ORDER BY. You might need a filter for that.
  */
+SELECT * FROM flights;
+SELECT * FROM airports;
 
+SELECT flight_number, tail_number, distance
+FROM flights
+ORDER BY distance DESC; 
+
+SELECT flight_number, tail_number, air_time
+FROM flights
+WHERE air_time IS NOT null
+ORDER BY air_time DESC;
 
 
 /* Q2. From which airport the longest flight? (now with JOIN)
  * Hint: NULL values are the first in a descending ORDER BY. You might need a filter for that.
  */
 
+SELECT airports.faa, tail_number, origin, air_time
+FROM flights
+JOIN airports
+ON flights.origin = airports.faa
+WHERE air_time IS NOT null
+ORDER BY air_time DESC;
 
+SELECT a.name AS origin_airport,
+       f.distance,
+       f.flight_number,
+       f.tail_number
+FROM flights AS f
+JOIN airports AS a
+  		ON f.origin = a.faa
+WHERE f.distance IS NOT NULL
+ORDER BY f.distance DESC
+;
 
 /* Q3. The table 'flights' is about domestic flights in US. 
  * 		Let's double-check! 
  * 		Find unique country names for all departures.
  */
+SELECT *
+FROM flights
+ORDER BY flight_date asc
 
+SELECT * 
+FROM airports;
 
+SELECT DISTINCT airports.country, faa, origin 
+FROM flights
+JOIN airports
+ON flights.origin = airports.faa
+WHERE country ='United States'
+ORDER BY country;
 
+SELECT DISTINCT airports.country, faa, origin, dest
+FROM flights 
+JOIN airports
+ON flights.origin = airports.faa
+GROUP BY airports.country
+ORDER BY country desc;
+
+SELECT 
+    airports.country, 
+    COUNT(*) AS total_flights
+FROM flights
+JOIN airports
+    ON flights.origin = airports.faa
+GROUP BY airports.country
+ORDER BY airports.country DESC;
 /* Q4. How many departures per 'country' happened on the first day of our data? (Bonus: on the first month)
  * 
  * 		Hints: 
@@ -29,7 +81,13 @@
  * 			- to find the first date you can check the MIN(flight_date)
  */ 
   
-
+SELECT airports.country, count (*) AS number_for_dept
+FROM flights
+JOIN airports
+ON flights.origin=airports.faa
+WHERE cancelled=0 AND flight_date= (SELECT min(flight_date) FROM flights)
+GROUP BY country
+ORDER BY number_for_dept ASC;
 
 /* Q5. Which airport and in which city had the most departures during the first month?
  * 
