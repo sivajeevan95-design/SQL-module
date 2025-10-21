@@ -97,6 +97,14 @@ ORDER BY number_for_dept ASC;
 			- use LIMIT to focus on the highest departures, but also check whether only one airport has the most
  */
 
+SELECT airports.name, airports.city, count(*)AS c --count(flights.dep_time) AS coun
+FROM flights
+JOIN  airports
+ON flights.origin = airports.faa
+WHERE cancelled = 0 AND flight_date BETWEEN '2024-01-01' AND '2024-01-31'
+GROUP BY  airports.name, airports.city
+ORDER BY c desc
+
 
 
 /* Q6. To which city/cities does the airport with the second most arrivals over all time belong?
@@ -104,12 +112,30 @@ ORDER BY number_for_dept ASC;
  * 		Hint: 
  			- similar to the LIMIT clause limiting a number of rows the clause OFFSET skips a number of rows
  */
-
+SELECT airports.city, airports.name, flights.dest, count(*) AS second_most_arrivals
+FROM flights
+JOIN airports
+ON flights.origin = airports.faa
+WHERE cancelled = 0
+GROUP BY airports.city, airports.name, flights.dest 
+ORDER BY second_most_arrivals DESC
+OFFSET 1;
 
 /* Q7. Filter the data to one date and count all rows for that day so that your result set has two columns: flight_date, total_flights.  
  * 		Repeat this step, but this time only include data from another date.
  * 		Combine the two result sets using UNION.
  */
+
+SELECT count(*) AS total_flights, flight_date
+FROM flights
+WHERE flight_date = '2024-02-10'
+GROUP BY flight_date
+UNION 
+SELECT count(*) AS total_flights, flight_date
+FROM flights
+WHERE flight_date = '2024-01-23'
+GROUP BY flight_date
+ORDER BY flight_date, total_flights;
 
 --> UNION combines the distinct results of two or more SELECT statements
 
@@ -119,6 +145,17 @@ ORDER BY number_for_dept ASC;
  * 
  * 		Hint: we can use a filter to get only the data for those 2 days. 
  */
+  
+SELECT count(*) AS total_flights, flight_date
+FROM flights
+WHERE flight_date = '2024-02-10'
+GROUP BY flight_date
+
+SELECT count(*) AS total_flights, flight_date
+FROM flights
+WHERE flight_date = '2024-01-23' Or flight_date = '2024-02-10'
+GROUP BY flight_date
+ORDER BY flight_date, total_flights;
 
 
 
@@ -129,7 +166,13 @@ ORDER BY number_for_dept ASC;
  * 	    Answer all questions with a single query.
  */
 
-
+SELECT flights.dep_delay, flights.tail_number, airports.city
+FROM flights
+JOIN airports
+ON flights.origin = airports.faa
+WHERE cancelled = 0 AND dep_delay > 30
+GROUP BY airports.city, flights.dep_delay, flights.tail_number, flights.flight_date
+ORDER BY flights.dep_delay
 
 /* Q10. Per airport, over all time, show
  *		- the city and the airport name
@@ -137,8 +180,18 @@ ORDER BY number_for_dept ASC;
  *      - what was the average arrival delay for these flights?
  * 		- how many unique airplanes were involved?
  */
+ */
 
-
+SELECT airports.name,airports.city, 
+       avg(flights.arr_delay) AS avg_arr_delay,
+       count(DISTINCT flights.tail_number) AS unique_airplanes,
+       count(*) AS flights_with_delay_over_30min
+FROM flights
+JOIN airports 
+ON flights.origin = airports.faa
+WHERE dep_delay > 30
+GROUP BY airports.name, airports.city 
+ORDER BY flights_with_delay_over_30min desc;
 
 /* Q11. Find city names with :
  * 		- the most daily total departures
@@ -155,4 +208,5 @@ ORDER BY number_for_dept ASC;
  * OPTIONAL: to count the number of the airports in a city STRING_AGG(DISTINCT origin, ', ')
  */
 
-
+SELECT *
+FROM airports;

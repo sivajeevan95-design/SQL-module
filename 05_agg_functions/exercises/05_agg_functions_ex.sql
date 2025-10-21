@@ -104,3 +104,5 @@ where flight_date  = '2024-01-11' and (dep_time is NULL or cancelled = 1);
 
 
 
+
+
