@@ -157,7 +157,13 @@ WHERE flight_date = '2024-01-23' Or flight_date = '2024-02-10'
 GROUP BY flight_date
 ORDER BY flight_date, total_flights;
 
-
+SELECT 
+		COUNT(*) AS total_flights,
+		TO_char(flight_date, 'YYYY-MM') AS MONTH
+FROM flights
+WHERE flight_date between '2024-01-01' AND '2024-03-31'
+GROUP BY flight_date
+ORDER BY month;
 
 /* Q9. Show flights with a departure delay of more than 30 minutes over all time?
  *      How big was the delay?
@@ -165,6 +171,14 @@ ORDER BY flight_date, total_flights;
  * 	    On which date and in which city did the plane depart?   
  * 	    Answer all questions with a single query.
  */
+
+SELECT flights.dep_delay, flights.tail_number, airports.city
+FROM flights
+JOIN airports
+ON flights.origin = airports.faa
+WHERE cancelled = 0 AND dep_delay > 30
+GROUP BY airports.city, flights.dep_delay, flights.tail_number, flights.flight_date
+ORDER BY flights.dep_delay
 
 SELECT flights.dep_delay, flights.tail_number, airports.city
 FROM flights
@@ -192,6 +206,14 @@ ON flights.origin = airports.faa
 WHERE dep_delay > 30
 GROUP BY airports.name, airports.city 
 ORDER BY flights_with_delay_over_30min desc;
+
+SELECT airports.name,airports.city, 
+       avg(flights.dep_delay) AS avg_dep_delay
+FROM flights
+JOIN airports 
+ON flights.origin = airports.faa
+GROUP BY airports.name, airports.city 
+ORDER BY avg_dep_delay  desc;
 
 /* Q11. Find city names with :
  * 		- the most daily total departures
